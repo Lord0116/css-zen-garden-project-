@@ -1,0 +1,746 @@
+/* TABLE OF CONTENTS 
+
+Reset and Font------------------------------ 13-16
+Defaults  ------------------------------ 18-37
+Header Styling  ------------------------------ 119-222
+Illustrations and Animations  ------------------------------ 224-265
+Summary section styling  ------------------------------ 267-509
+Styling Main  ------------------------------ 511-566
+Footer Styling  ------------------------------ 568-746
+
+----------------------------------------------------------------- */
+
+/* RESET AND FONT IMPORT START */
+@import url(reset.css);
+@import url("https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Caveat+Brush&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+/* RESET IMPORT AND FONT IMPORT  END */
+
+/* DEFAULTS START */
+* {
+  box-sizing: border-box;
+}
+
+.sidebar > * {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --title: "Amatic SC", serif;
+  --subhead: "Caveat Brush", serif;
+  --para: "Josefin Sans", sans-serif;
+}
+.page-wrapper {
+  max-width: 95%;
+  margin: auto;
+}
+/* DEFAULTS END */
+
+/* HEADER STYLING START */
+.intro header {
+  text-align: center;
+  margin: 0 0 6em;
+}
+/* Addition of the quotations around title using Pseudo elements */
+header h1::before {
+  content: "";
+  background-image: url(img/left-quote.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 1em;
+  height: 1em;
+  position: absolute;
+  top: 1em;
+  left: 7em;
+  z-index: 1;
+}
+header h1::after {
+  content: "";
+  background-image: url(img/right-quote.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 1em;
+  height: 1em;
+  position: absolute;
+  top: 1.07em;
+  left: 11.73em;
+  z-index: 1;
+}
+
+/* Color Changing animation for the header title "CSS ZEN GARDEN" */
+header h1 {
+  font-family: var(--title);
+  font-size: 5rem;
+  font-weight: bolder;
+  margin: 1.5em 0.4em 0.1em;
+  /* Adding stroke here too */
+  -webkit-text-stroke: 1.1px black;
+  /* animation the header */
+  animation: coloring 5s linear 1s infinite alternate;
+}
+
+/* The keyframes  */
+@keyframes coloring {
+  0% {
+    color: #f08a8f;
+  }
+  25% {
+    color: #f7cb75;
+  }
+  50% {
+    color: #70bb55;
+  }
+  75% {
+    color: #6ea8d2;
+  }
+  100% {
+    color: #9a73af;
+  }
+}
+
+/* The tag line after header title */
+header h2 {
+  font-family: var(--subhead);
+  font-size: 1.2rem;
+}
+
+header h2 abbr {
+  color: #f08a8f;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+  margin-bottom: 2em;
+}
+
+abbr {
+  text-decoration: none;
+}
+/* HEADER STYLING ENDS */
+
+/* ADDING ILLUSTRATIONS AND THEIR ANIMATIONS STARTS */
+#css-zen-garden::before {
+  content: url(img/ink-splash-1.png);
+  display: block;
+  position: absolute;
+  width: 100%;
+  top: -1.3em;
+  z-index: 1;
+}
+
+/* Adding Leaves in the background and adding animation to the leaves */
+#css-zen-garden {
+  background-image: url(img/blue-leaf.png), url(img/green-leaf.png),
+    url(img/orange-leaf.png), url(img/red-leaf.png), url(img/yellow-leaf.png);
+
+  /* Adding a placement for the leaves in specific positions */
+  background-position: 93em 11em, 100em 5em, 102em 18em, 102em 12em, 100em 24em;
+
+  /* adjusting sizes for each of the leaves */
+  background-size: 7.6%, 8%, 9.5%, 8.7%, 10.5%;
+
+  background-repeat: no-repeat;
+  /* The animation name*/
+  animation: moveLeaves 10s infinite ease-in-out;
+}
+
+/* the keyframes for the animation of leaves floating in the air */
+@keyframes moveLeaves {
+  0% {
+    background-position: 93em 11em, 100em 5em, 102em 18em, 100em 12em,
+      105em 28em;
+  }
+  100% {
+    background-position: 40em 25em, 55em 15em, 69em 40em, 57em 33em, 48em 50em;
+  }
+}
+
+/* Adding images to the Page Wrapper, HTML itself and the Div called "main" */
+
+/* Left character: Nick */
+.page-wrapper::before {
+  content: url(img/nick.png);
+  display: inline-block;
+  position: absolute;
+  left: -1em;
+  top: 224em;
+  z-index: 1;
+}
+
+/* Right character: Charlie */
+.page-wrapper::after {
+  content: url(img/charlie.png);
+  display: inline-block;
+  position: absolute;
+  left: 61em;
+  top: 224em;
+  z-index: 1;
+}
+/* Addition of the heart illustration */
+html::after {
+  content: url(img/heart.png);
+  display: inline-block;
+  position: absolute;
+  left: 31em;
+  top: 243em;
+  z-index: 1;
+  animation: float 3s infinite ease-in-out;
+}
+
+/* Keyframes fir the heart animation */
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, 1em);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.main {
+  width: 100%;
+  background-image: url(img/pink-leaf-var.png), url(img/greener-leaf-var.png),
+    url(img/purple-leaf-var.png), url(img/mid-blue-leaf.png),
+    url(img/mid-orng-leaf.png), url(img/mid-yellow-leaf.png),
+    url(img/nellie.png);
+  background-repeat: no-repeat;
+  background-size: 13%, 18%, 26%, 19%, 20%, 25%, 28%, 20%, 20%;
+  background-position: 3em 1em, 5em 9em, 17em 2em, 73em 20em, 47em 35em,
+    67em 37em, 11em 55.3em, 1em 229em, 80em 229em;
+  z-index: 1;
+}
+
+.main::before {
+  content: url(img/ink-splash-3.png);
+  display: block;
+  position: absolute;
+  left: -4em;
+  top: 176em;
+  z-index: 1;
+}
+/* ADDING ILLUSTRATIONS AND THEIR ANIMATIONS ENDS */
+
+/* SUMMARY SECTION STARTS */
+.summary {
+  font-family: var(--para);
+  justify-content: left;
+  font-size: 1rem;
+  width: 50%;
+  margin: 1.3em 2.5em;
+}
+
+.summary p a {
+  text-decoration: none;
+  /* font-weight: 600; */
+  color: #f08a8f;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+/* Addition of Hover effect */
+.summary p a:hover {
+  color: #cf5056;
+}
+
+/* Adding border to the description */
+#zen-summary > p:nth-child(1) {
+  display: inline-block;
+  width: 74%;
+  line-height: 1.4em;
+  padding: 1em;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 3px rgb(22, 19, 19);
+  margin-bottom: 1em;
+}
+/* Adding color to the abbreviated word "CSS" */
+#zen-summary > p:nth-child(1) abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+/* placement of the download the example....line */
+#zen-summary > p:nth-child(2) {
+  margin-left: 1.2em;
+}
+/* SUMMARY SECTION STARTS */
+
+/* STYLING MAIN STARTS */
+
+/* Section 1: The Road to Enlightenment */
+.preamble {
+  max-width: 48%;
+  height: auto;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 4px rgb(20, 20, 20);
+  margin: 3.5em 2.5em 1em;
+  padding-right: 1.8em;
+}
+
+.preamble h3 {
+  font-family: var(--title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.8em 1em 0.7em;
+}
+
+.preamble p {
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 94%;
+  padding: 0.4em;
+  margin: 0 2.3em;
+  line-height: 1.4em;
+}
+
+#zen-preamble > p:nth-child(4) {
+  margin-bottom: 1.8em;
+}
+
+/* Highlighting the abbreviations */
+.preamble abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+
+/* Section 2: So What is This About? */
+.explanation {
+  max-width: 48%;
+  height: auto;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 4px rgb(20, 20, 20);
+  margin: 3.5em 2.5em 1em 41em;
+
+  padding-right: 1.8em;
+}
+
+.explanation h3 {
+  font-family: var(--title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.8em 1em 0.7em;
+}
+
+.explanation p {
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 94%;
+  padding: 0.4em;
+  margin: 0 2.3em;
+  line-height: 1.4em;
+}
+
+#zen-explanation > p:nth-child(3) {
+  margin-bottom: 1.8em;
+}
+
+/* Highlighting the abbreviations */
+.explanation abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+
+/* Section 3: Participation */
+.participation {
+  max-width: 48%;
+  height: auto;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 4px rgb(20, 20, 20);
+  margin: 3.5em 2.5em 1em;
+  padding-right: 1.8em;
+}
+
+.participation h3 {
+  font-family: var(--title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.8em 1em 0.7em;
+}
+
+.participation p {
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 94%;
+  padding: 0.4em;
+  margin: 0 2.3em;
+  line-height: 1.4em;
+}
+
+#zen-participation > p:nth-child(4) {
+  margin-bottom: 1.8em;
+}
+
+/* Adding the Color to links */
+.participation p a {
+  text-decoration: none;
+  /* font-weight: 600; */
+  color: #f08a8f;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+/* Addition of Hover effect */
+.participation p a:hover {
+  color: #cf5056;
+}
+
+/* Highlighting the abbreviations */
+.participation abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+
+.participation::after {
+  content: url(img/wind-lines.png);
+  display: block;
+  position: absolute;
+  left: 52em;
+  top: 79em;
+  z-index: 1;
+}
+
+/* Section 4: Benefits */
+.benefits {
+  max-width: 48%;
+  height: auto;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 4px rgb(20, 20, 20);
+  margin: 3.5em 2.5em 1em 41em;
+  padding-right: 1.8em;
+}
+
+.benefits h3 {
+  font-family: var(--title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.8em 1em 0.7em;
+}
+
+.benefits p {
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 94%;
+  padding: 0.4em;
+  margin: 0 2.3em;
+  line-height: 1.4em;
+  margin-bottom: 1.8em;
+}
+
+/* Highlighting the abbreviations */
+.benefits abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+
+/* Section 4: Requirements */
+.requirements {
+  max-width: 96%;
+  height: auto;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 6px rgb(20, 20, 20);
+  margin: 7em 2.5em 1em;
+}
+
+.requirements h3 {
+  font-family: var(--title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.8em 1em 0.7em;
+}
+
+.requirements p {
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 94%;
+  padding: 0.4em;
+  margin: 0 2.4em 0.8em;
+  line-height: 1.4em;
+}
+
+#zen-requirements > p:nth-child(5) {
+  margin-bottom: 1.8em;
+}
+
+#zen-requirements > p:nth-child(6) {
+  font-family: var(--subhead);
+  font-size: 2rem;
+  text-align: center;
+  width: 60%;
+  justify-self: center;
+  margin-bottom: 0.8em;
+}
+/* Highlighting the abbreviations */
+.requirements abbr {
+  color: #5cc98a;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+
+/* Adding the Color to links */
+.requirements p a {
+  text-decoration: none;
+  /* font-weight: 600; */
+  color: #f08a8f;
+  font-family: var(--subhead);
+  font-size: 1.4rem;
+}
+/* Addition of Hover effect */
+.requirements p a:hover {
+  color: #cf5056;
+}
+
+/* Being a bit more dramatic with the "By Dave Shea..." part with link style and hover
+ */
+#zen-requirements > p:nth-child(6) a {
+  color: #8c7695;
+  font-size: 2.2rem;
+  display: inline-block;
+}
+
+#zen-requirements > p:nth-child(6) a:hover {
+  cursor: pointer;
+  color: #7c1c9f;
+  transform: scale(1.03);
+  transition: transform 0.3s ease-in-out;
+}
+/* STYLING MAIN ENDS */
+
+/*FOOTER STYLING STARTS*/
+#zen-supporting > footer {
+  margin: auto;
+  margin-top: 1.5em;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 1em;
+  height: 19vh;
+  width: 60%;
+}
+
+/* Styling Footer links */
+#zen-supporting > footer a {
+  text-decoration: none;
+  font-family: var(--title);
+  font-size: 3rem;
+  font-weight: bolder;
+}
+
+/* Adding hover effects on the footer links*/
+#zen-supporting > footer a:hover {
+  cursor: pointer;
+  transform: scale(1.5);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Applying strokes to footer elements*/
+#zen-supporting > footer > a.zen-validate-html {
+  /* Applied a black stroke with a width of 0.7 pixels */
+  -webkit-text-stroke: 0.7px black;
+  /* Set the text fill color for text*/
+  color: #f08a8f;
+}
+
+/* Adding the same thing to the other footer links */
+#zen-supporting > footer > a.zen-validate-css {
+  -webkit-text-stroke: 0.7px black;
+  color: #f7cb75;
+}
+
+#zen-supporting > footer > a.zen-license {
+  -webkit-text-stroke: 0.7px black;
+  color: #70bb55;
+}
+
+#zen-supporting > footer > a.zen-accessibility {
+  -webkit-text-stroke: 0.7px black;
+  color: #6ea8d2;
+}
+
+#zen-supporting > footer > a.zen-github {
+  -webkit-text-stroke: 0.7px black;
+  color: #9a73af;
+}
+/*FOOTER STYLING ENDS*/
+
+/* THE ASIDE BAR STARTS*/
+/* Using Grid to place the sections of sidebar differently */
+.sidebar {
+  margin: auto;
+  margin-top: 5em;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.7em 0.7em;
+  width: 80%;
+  grid-template-areas:
+    "select select select select arch arch"
+    "select select select select arch arch"
+    "select select select select res res"
+    "select select select select res res";
+}
+
+/* Making wrapper invisible for layout purposes */
+.sidebar .wrapper {
+  display: contents;
+}
+
+/* Assigning grid areas */
+.design-selection {
+  grid-area: select;
+}
+
+.design-archives {
+  grid-area: arch;
+  margin-left: 3.5em;
+}
+
+.zen-resources {
+  grid-area: res;
+  margin-left: 3.5em;
+}
+
+/* Fixing styles for the section titles */
+.sidebar .design-selection h3,
+.design-archives h3,
+.zen-resources h3 {
+  font-family: var(--title);
+  font-size: 3rem;
+  font-weight: 700;
+  width: 95%;
+  display: inline-block;
+  align-self: start;
+}
+/* Separate styling for placement of titles */
+.design-selection h3 {
+  margin-left: 0.3em;
+}
+
+.design-archives h3,
+.zen-resources h3 {
+  margin-left: 1em;
+}
+
+/* Section-1: Select a Design */
+/* Styling the list of designs and designers */
+.design-selection ul {
+  list-style: none;
+  color: black;
+  font-family: var(--para);
+  font-size: 1rem;
+  width: 95%;
+  line-height: 1.4em;
+  margin: 4em 0 2em;
+  height: 60%;
+  width: auto;
+  padding: 0.6em;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px;
+  border: solid 4.5px rgb(81, 81, 81);
+}
+
+/* Adjusting the list */
+.design-selection li {
+  margin: 1.5em 0 2em 4.6em;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-areas:
+    "des des des  name name"
+    "des des des  name name";
+  gap: 0 0.7em;
+}
+
+/* Styling the list item contents separately */
+/* "by" text in the list tag */
+.design-selection li {
+  grid-area: des;
+}
+
+/* Design name */
+.design-selection .design-name {
+  text-decoration: none;
+  color: black;
+  font-family: var(--para);
+  font-size: 1.2rem;
+  font-weight: 600;
+  grid-area: des;
+  width: 95%;
+}
+/* Designer name */
+.design-selection .designer-name {
+  grid-area: name;
+  width: 95%;
+  text-decoration: none;
+  color: #eb635d;
+  font-family: var(--subhead);
+  font-size: 1.6rem;
+  justify-self: start;
+}
+
+/* Section-2: Archives */
+/* Moving to the Button/view all/design all */
+.design-archives ul {
+  list-style: none;
+  color: black;
+  font-family: var(--para);
+  font-size: 1rem;
+  line-height: 1.4em;
+  margin: 6em 0 2em;
+  height: 40%;
+  width: auto;
+}
+
+/* The links styled in form of buttons */
+#design-archives .next a,
+.viewall a {
+  text-decoration: none;
+  font-family: var(--title);
+  font-size: 2rem;
+  font-weight: 800;
+  color: black;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: solid 4px rgb(20, 20, 20);
+  margin: 0.4em;
+  padding: 0.2em;
+  display: inline-block;
+}
+
+/* Adding hover state to the links*/
+#design-archives .next a:hover,
+.viewall a:hover {
+  background-color: gold;
+  transform: scale(1.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+#design-archives > nav > ul > li.next {
+  margin-bottom: 1em;
+}
+
+.design-archives li {
+  margin: 1.5em 0 4em 2.6em;
+}
+
+/* Section-3: Resources */
+#zen-resources ul {
+  list-style: none;
+  font-family: var(--para);
+  margin: 2em 2.2em 2em;
+  height: 60%;
+  width: auto;
+}
+
+#zen-resources ul > li {
+  margin: 1.3em;
+}
+/* The anchor tags in list  */
+#zen-resources ul > li > a {
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: black;
+}
+/* THE ASIDE BAR ENDS*/
